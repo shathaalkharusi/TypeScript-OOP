@@ -18,6 +18,15 @@ class User {
 }
 
 // Write the class PremiumUser here.
+class PremiumUser extends User{
+  constructor(name: string, email: string, public level: number ){
+    super(name, email);
+  }
+
+  override info(): string {
+    return super.info() + ` (premium ${this.level})`;
+  }
+}
 
 const users: User[] = [new User("Max", "max@shop.example"), new PremiumUser("Ana", "ana@shop.example", 2)];
 

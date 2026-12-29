@@ -15,6 +15,23 @@ interface Sender {
 }
 
 // Write the classes EmailSender, SmsSender and Notifier here.
+class EmailSender implements Sender{
+  send(to: string, text: string): string {
+    return `Email to ${to}: ${text}`;
+  }
+}
+class SmsSender implements Sender{
+  send(to: string, text: string): string {
+    return `SMS to ${to}: ${text}`;
+  }
+}
+class Notifier {
+  constructor(private sender: Sender){}
+
+  welcome(to: string){
+    return this.sender.send(to, 'Welcome!');
+  }
+}
 
 const email = new Notifier(new EmailSender());
 const sms = new Notifier(new SmsSender());

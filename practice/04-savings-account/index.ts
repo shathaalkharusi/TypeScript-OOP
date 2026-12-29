@@ -23,6 +23,17 @@ class Account {
 }
 
 // Write the class SavingsAccount here.
+class SavingsAccount extends Account {
+  constructor(private percent: number){
+    super();
+  }
+  override deposit(amount: number): void {
+    this.balance +=(amount + amount * (this.percent / 100));
+  }
+  override info(): string {
+    return super.info() + ' (savings)';
+  }
+}
 
 const accounts: Account[] = [new Account(), new SavingsAccount(10)];
 

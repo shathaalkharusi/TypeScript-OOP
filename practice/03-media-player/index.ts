@@ -21,6 +21,25 @@ class Media {
 }
 
 // Write the classes Song and Video here.
+class Song extends Media{
+  constructor(title: string, public artist: string ){
+    super(title);
+  }
+  override play(): string {
+    return super.play()+ ` by ${this.artist}`;
+  }
+}
+
+class Video extends Media{
+  constructor(title: string, public seconds: number ){
+    super(title);
+  }
+  override play(): string {
+    return super.play()+ ` (${this.seconds}s)`;
+  }
+}
+
+
 
 const playlist: Media[] = [new Song("Hello", "Adele"), new Video("Trip", 90), new Media("Noise")];
 

@@ -12,6 +12,8 @@
 // false
 // 69
 
+
+
 class Account {
   protected money = 0;
 
@@ -34,6 +36,14 @@ class Account {
 }
 
 // Write the class CheckingAccount here.
+class CheckingAccount extends  Account {
+  static FEE =1;
+  
+  override withdraw(amount: number): boolean {
+    return super.withdraw(amount + CheckingAccount.FEE);
+  }
+
+}
 
 const account = new CheckingAccount();
 account.deposit(100);

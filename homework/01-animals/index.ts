@@ -24,6 +24,24 @@ class Animal {
 }
 
 // Write the classes Dog and Cat here.
+class Dog extends Animal{
+  constructor(name: string){
+    super(name);
+  }
+
+  override sound(): string {
+    return "Woof";
+  }
+}
+class Cat extends Animal{
+  constructor(name: string){
+    super(name);
+  }
+
+  override sound(): string {
+    return "Meow";
+  }
+}
 
 const animals: Animal[] = [new Dog("Rex"), new Cat("Tom"), new Animal("Bob")];
 
